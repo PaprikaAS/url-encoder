@@ -194,7 +194,7 @@ footer a { color: var(--accent); text-decoration: none; }
 
 <header>
 <div class="header-inner">
-    <a href="/" class="logo">
+    <a href="#" class="logo" onclick="return false"
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         <span>URL Encoder</span>
     </a>
@@ -249,7 +249,7 @@ footer a { color: var(--accent); text-decoration: none; }
             <span class="sample-chip" onclick="loadSample('https://example.com/search?q=hello world&page=1')">URL with spaces</span>
             <span class="sample-chip" onclick="loadSample('name=John Doe&email=john@example.com')">Query params</span>
             <span class="sample-chip" onclick="loadSample('Hello, 世界! @#$%')">Special chars</span>
-            <span class="sample-chip" onclick="loadSample('/api/users?filter={"name":"test"}')">JSON in URL</span>
+            <span class="sample-chip" onclick="loadSample('/api/users?filter={&quot;name&quot;:&quot;test&quot;}')">JSON in URL</span>
         </div>
         <div class="sample-chips" id="decodeSamples" style="display:none">
             <span class="sample-chip" onclick="loadSample('https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello+world%26page%3D1')">Encoded URL</span>
@@ -273,6 +273,12 @@ footer a { color: var(--accent); text-decoration: none; }
 </main>
 
 <footer>
+    <p style="margin-bottom:10px;font-size:13px">More Free Tools: 
+        <a href="https://paprikaas.github.io/cron-generator/">Cron Generator</a> &middot; 
+        <a href="https://paprikaas.github.io/json-formatter/">JSON Formatter</a> &middot; 
+        <a href="https://paprikaas.github.io/base64-encoder/">Base64 Encoder</a> &middot; 
+        <a href="https://paprikaas.github.io/url-encoder/">URL Encoder</a>
+    </p>
     <p>URL Encoder &amp; Decoder — Free Online Tool. No data uploaded. &copy; 2025.</p>
 </footer>
 
