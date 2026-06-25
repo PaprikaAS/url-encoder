@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="PNLokWkqOLXkcAr2-adS2NQBZ01aHWaphhz-TD54rWM" />
+<title>URL Encoder & Decoder - Free Online Tool</title>
+<meta name="description" content="Free online URL encoder and decoder. Encode special characters for safe URLs, decode percent-encoded strings. Fast, browser-side, no data uploaded.">
+<meta name="keywords" content="url encode, url decode, url encoder online, url decoder, percent encoding, encodeURIComponent, decodeURIComponent, url escape, url unescape, online url tool">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://paprikaas.github.io/url-encoder/">
+<style>
+:root {
+    --bg: #ffffff;
+    --bg-secondary: #f4f5f7;
+    --bg-input: #fdfdff;
+    --text: #1a1a2e;
+    --text-secondary: #5a5a7a;
+    --border: #e2e4ea;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-light: #eef2ff;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,.08);
+    --radius: 8px;
+    --radius-sm: 6px;
+    --transition: .2s ease;
+}
+[data-theme="dark"] {
+    --bg: #0f1121;
+    --bg-secondary: #1a1d35;
+    --bg-input: #1e2140;
+    --text: #e4e6f0;
+    --text-secondary: #989bb5;
+    --border: #2a2d48;
+    --accent: #818cf8;
+    --accent-hover: #6366f1;
+    --accent-light: #1e2040;
+    --shadow: 0 1px 3px rgba(0,0,0,.3);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,.4);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background var(--transition), color var(--transition);
+}
+.page-wrapper { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+    max-width: 1300px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; height: 52px;
+}
+.logo {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none;
+}
+.logo svg { width: 22px; height: 22px; }
+.header-right { display: flex; align-items: center; gap: 8px; }
+.theme-btn, .lang-btn {
+    width: 34px; height: 34px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--bg-secondary);
+    cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary); transition: all var(--transition);
+    line-height: 1;
+}
+.theme-btn:hover, .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Main */
+main { padding: 32px 0 48px; }
+.title-section { text-align: center; margin-bottom: 28px; }
+.title-section h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+.title-section p { font-size: 14px; color: var(--text-secondary); max-width: 560px; margin: 0 auto; }
+
+/* Mode Tabs */
+.mode-tabs {
+    display: flex; gap: 0; margin-bottom: 16px;
+    background: var(--bg-secondary); border-radius: var(--radius);
+    padding: 3px; width: fit-content; margin-left: auto; margin-right: auto;
+}
+.mode-tab {
+    padding: 8px 22px; border-radius: var(--radius-sm); border: none;
+    cursor: pointer; font-size: 13px; font-weight: 600;
+    background: transparent; color: var(--text-secondary);
+    transition: all var(--transition);
+}
+.mode-tab.active { background: var(--bg); color: var(--accent); box-shadow: var(--shadow); }
+
+/* Card */
+.card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px;
+    margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px; flex-wrap: wrap; gap: 8px;
+}
+.card-label { font-size: 13px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .5px; }
+
+/* Textarea */
+textarea {
+    width: 100%; min-height: 180px; padding: 14px;
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg-input); color: var(--text);
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 13px; line-height: 1.6; resize: vertical;
+    transition: border-color var(--transition);
+}
+textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+textarea::placeholder { color: var(--text-secondary); opacity: .5; }
+
+/* Buttons */
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.btn {
+    padding: 9px 18px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--transition);
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg); color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-hover); color: #fff; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+
+/* Character count */
+.char-count { font-size: 12px; color: var(--text-secondary); text-align: right; margin-top: 8px; }
+
+/* Samples */
+.samples-section { margin-top: 24px; }
+.samples-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 8px; }
+.sample-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.sample-chip {
+    padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+    font-size: 12px; cursor: pointer; transition: all var(--transition);
+    background: var(--bg-secondary); color: var(--text-secondary);
+    white-space: nowrap;
+}
+.sample-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+/* Info section */
+.info-section { margin-top: 40px; }
+.info-section h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.info-section p, .info-section ul { font-size: 13px; color: var(--text-secondary); line-height: 1.8; margin-bottom: 12px; }
+.info-section ul { padding-left: 20px; }
+.info-section li { margin-bottom: 4px; }
+.info-section code {
+    background: var(--bg-secondary); padding: 2px 6px; border-radius: 4px;
+    font-family: 'SF Mono', 'Fira Code', monospace; font-size: 12px;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid var(--border); padding: 20px 0;
+    text-align: center; font-size: 12px; color: var(--text-secondary);
+}
+footer a { color: var(--accent); text-decoration: none; }
+
+/* Toast */
+.toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: #1a1a2e; color: #fff; padding: 10px 24px; border-radius: 20px;
+    font-size: 13px; opacity: 0; transition: all .3s ease; z-index: 999;
+    pointer-events: none; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-wrapper { padding: 0 12px; }
+    .header-inner { padding: 0 12px; }
+    textarea { min-height: 140px; font-size: 12px; }
+    .title-section h1 { font-size: 21px; }
+    .btn-row { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+    <a href="/" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>URL Encoder</span>
+    </a>
+    <div class="header-right">
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()" title="Switch language">中</button>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle dark mode">☀</button>
+    </div>
+</div>
+</header>
+
+<main>
+<div class="page-wrapper">
+    <div class="title-section">
+        <h1 id="titleMain">URL Encoder &amp; Decoder</h1>
+        <p id="titleSub">Free online tool to encode and decode URL strings. All processing happens in your browser — no data is ever uploaded.</p>
+    </div>
+
+    <div class="mode-tabs">
+        <button class="mode-tab active" id="tabEncode" onclick="setMode('encode')">Encode</button>
+        <button class="mode-tab" id="tabDecode" onclick="setMode('decode')">Decode</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-label" id="inputLabel">INPUT</span>
+            <div style="display:flex;gap:6px">
+                <button class="btn btn-sm" onclick="clearAll()" id="btnClear">Clear</button>
+                <button class="btn btn-sm" onclick="pasteText()" id="btnPaste">Paste</button>
+            </div>
+        </div>
+        <textarea id="input" placeholder="Enter text or URL to encode/decode..."></textarea>
+        <div class="char-count"><span id="charCount">0</span> characters</div>
+    </div>
+
+    <div class="btn-row">
+        <button class="btn btn-primary" onclick="process()" id="btnProcess">Encode URL</button>
+        <button class="btn" onclick="copyOutput()" id="btnCopy">Copy Result</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-label" id="outputLabel">OUTPUT</span>
+            <button class="btn btn-sm" onclick="copyOutput()" id="btnCopy2">Copy</button>
+        </div>
+        <textarea id="output" readonly placeholder="Result will appear here..." style="min-height:120px"></textarea>
+        <div class="char-count"><span id="outputCharCount">0</span> characters</div>
+    </div>
+
+    <div class="samples-section">
+        <div class="samples-label" id="samplesLabel">Quick Samples</div>
+        <div class="sample-chips" id="encodeSamples">
+            <span class="sample-chip" onclick="loadSample('https://example.com/search?q=hello world&page=1')">URL with spaces</span>
+            <span class="sample-chip" onclick="loadSample('name=John Doe&email=john@example.com')">Query params</span>
+            <span class="sample-chip" onclick="loadSample('Hello, 世界! @#$%')">Special chars</span>
+            <span class="sample-chip" onclick="loadSample('/api/users?filter={"name":"test"}')">JSON in URL</span>
+        </div>
+        <div class="sample-chips" id="decodeSamples" style="display:none">
+            <span class="sample-chip" onclick="loadSample('https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello+world%26page%3D1')">Encoded URL</span>
+            <span class="sample-chip" onclick="loadSample('name%3DJohn+Doe%26email%3Djohn%40example.com')">Encoded params</span>
+            <span class="sample-chip" onclick="loadSample('Hello%2C+%E4%B8%96%E7%95%8C%21+%40%23%24%25')">Chinese chars</span>
+            <span class="sample-chip" onclick="loadSample('%2Fapi%2Fusers%3Ffilter%3D%7B%22name%22%3A%22test%22%7D')">JSON path</span>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h2 id="infoTitle">What is URL Encoding?</h2>
+        <p id="infoP1">URL encoding (also known as percent-encoding) converts characters into a format that can be safely transmitted over the internet. URLs can only include a limited set of characters — any character outside this set must be encoded.</p>
+        <ul id="infoList">
+            <li>Spaces become <code>%20</code> or <code>+</code></li>
+            <li>Special characters like <code>@ # $ % &amp; ?</code> are percent-encoded</li>
+            <li>Non-ASCII characters (e.g., Chinese, emoji) are UTF-8 encoded then percent-encoded</li>
+            <li>Common use cases: query parameters, form data, REST API calls</li>
+        </ul>
+    </div>
+</div>
+</main>
+
+<footer>
+    <p>URL Encoder &amp; Decoder — Free Online Tool. No data uploaded. &copy; 2025.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var mode = 'encode';
+var theme = 'light';
+var lang = 'en';
+
+var i18n = {
+    en: {
+        titleMain: 'URL Encoder &amp; Decoder',
+        titleSub: 'Free online tool to encode and decode URL strings. All processing happens in your browser — no data is never uploaded.',
+        tabEncode: 'Encode',
+        tabDecode: 'Decode',
+        inputLabel: 'INPUT',
+        outputLabel: 'OUTPUT',
+        btnClear: 'Clear',
+        btnPaste: 'Paste',
+        btnProcessEncode: 'Encode URL',
+        btnProcessDecode: 'Decode URL',
+        btnCopy: 'Copy Result',
+        btnCopy2: 'Copy',
+        samplesLabel: 'Quick Samples',
+        infoTitle: 'What is URL Encoding?',
+        infoP1: 'URL encoding (also known as percent-encoding) converts characters into a format that can be safely transmitted over the internet. URLs can only include a limited set of characters — any character outside this set must be encoded.',
+        infoList: '<li>Spaces become <code>%20</code> or <code>+</code></li><li>Special characters like <code>@ # $ % &amp; ?</code> are percent-encoded</li><li>Non-ASCII characters (e.g., Chinese, emoji) are UTF-8 encoded then percent-encoded</li><li>Common use cases: query parameters, form data, REST API calls</li>',
+        placeholderEncode: 'Enter text or URL to encode...',
+        placeholderDecode: 'Enter encoded URL to decode...',
+        copySuccess: 'Copied!',
+        copyError: 'Nothing to copy',
+        encodeError: 'Encoding failed',
+        decodeError: 'Invalid URL-encoded string',
+        chars: 'characters',
+    },
+    zh: {
+        titleMain: 'URL 编码解码器',
+        titleSub: '免费在线 URL 编码解码工具。所有处理在浏览器本地完成，数据不会上传。',
+        tabEncode: '编码',
+        tabDecode: '解码',
+        inputLabel: '输入',
+        outputLabel: '输出',
+        btnClear: '清空',
+        btnPaste: '粘贴',
+        btnProcessEncode: 'URL 编码',
+        btnProcessDecode: 'URL 解码',
+        btnCopy: '复制结果',
+        btnCopy2: '复制',
+        samplesLabel: '常用示例',
+        infoTitle: '什么是 URL 编码？',
+        infoP1: 'URL 编码（又称百分号编码）将字符转换为可在互联网上安全传输的格式。URL 只能包含有限的字符集，任何超出该字符集的字符都必须进行编码。',
+        infoList: '<li>空格变为 <code>%20</code> 或 <code>+</code></li><li>特殊字符如 <code>@ # $ % &amp; ?</code> 会被百分号编码</li><li>非 ASCII 字符（如中文、表情符号）先 UTF-8 编码再百分号编码</li><li>常见用途：查询参数、表单数据、REST API 调用</li>',
+        placeholderEncode: '输入要编码的文本或URL...',
+        placeholderDecode: '输入已编码的URL字符串...',
+        copySuccess: '已复制！',
+        copyError: '没有内容可复制',
+        encodeError: '编码失败',
+        decodeError: '无效的 URL 编码字符串',
+        chars: '个字符',
+    }
+};
+
+function t(key) { return i18n[lang][key] || key; }
+
+function applyLang() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.getElementById('titleMain').innerHTML = t('titleMain');
+    document.getElementById('titleSub').textContent = t('titleSub');
+    document.getElementById('tabEncode').textContent = t('tabEncode');
+    document.getElementById('tabDecode').textContent = t('tabDecode');
+    document.getElementById('inputLabel').textContent = t('inputLabel');
+    document.getElementById('outputLabel').textContent = t('outputLabel');
+    document.getElementById('btnClear').textContent = t('btnClear');
+    document.getElementById('btnPaste').textContent = t('btnPaste');
+    document.getElementById('btnProcess').textContent = mode === 'encode' ? t('btnProcessEncode') : t('btnProcessDecode');
+    document.getElementById('btnCopy').textContent = t('btnCopy');
+    document.getElementById('btnCopy2').textContent = t('btnCopy2');
+    document.getElementById('samplesLabel').textContent = t('samplesLabel');
+    document.getElementById('infoTitle').textContent = t('infoTitle');
+    document.getElementById('infoP1').textContent = t('infoP1');
+    document.getElementById('infoList').innerHTML = t('infoList');
+    document.getElementById('input').placeholder = mode === 'encode' ? t('placeholderEncode') : t('placeholderDecode');
+    updateCharCount();
+}
+
+function setMode(m) {
+    mode = m;
+    document.getElementById('tabEncode').classList.toggle('active', m==='encode');
+    document.getElementById('tabDecode').classList.toggle('active', m==='decode');
+    document.getElementById('btnProcess').textContent = m==='encode' ? t('btnProcessEncode') : t('btnProcessDecode');
+    document.getElementById('input').placeholder = m==='encode' ? t('placeholderEncode') : t('placeholderDecode');
+    document.getElementById('encodeSamples').style.display = m==='encode'?'flex':'none';
+    document.getElementById('decodeSamples').style.display = m==='decode'?'flex':'none';
+    clearAll();
+}
+
+function process() {
+    var input = document.getElementById('input').value;
+    var output = '';
+    try {
+        if (mode === 'encode') {
+            output = encodeURIComponent(input);
+        } else {
+            output = decodeURIComponent(input);
+        }
+    } catch(e) {
+        output = mode === 'encode' ? t('encodeError') : t('decodeError');
+    }
+    document.getElementById('output').value = output;
+    updateCharCount();
+}
+
+function clearAll() {
+    document.getElementById('input').value = '';
+    document.getElementById('output').value = '';
+    updateCharCount();
+}
+
+function copyOutput() {
+    var val = document.getElementById('output').value;
+    if (!val) { showToast(t('copyError')); return; }
+    navigator.clipboard.writeText(val).then(function(){ showToast(t('copySuccess')); });
+}
+
+function loadSample(text) {
+    document.getElementById('input').value = text;
+    document.getElementById('output').value = '';
+    updateCharCount();
+    process();
+}
+
+async function pasteText() {
+    try {
+        var text = await navigator.clipboard.readText();
+        document.getElementById('input').value = text;
+        updateCharCount();
+    } catch(e) {}
+}
+
+function updateCharCount() {
+    document.getElementById('charCount').textContent = document.getElementById('input').value.length;
+    document.getElementById('outputCharCount').textContent = document.getElementById('output').value.length;
+}
+
+function toggleTheme() {
+    theme = theme === 'light' ? 'dark' : 'light';
+    if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').textContent = '☾';
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        document.getElementById('themeBtn').textContent = '☀';
+    }
+    try { localStorage.setItem('url-encoder-theme', theme); } catch(e){}
+}
+
+function toggleLang() {
+    lang = lang === 'en' ? 'zh' : 'en';
+    document.getElementById('langBtn').textContent = lang === 'en' ? '中' : 'EN';
+    applyLang();
+    try { localStorage.setItem('url-encoder-lang', lang); } catch(e){}
+}
+
+function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+
+document.getElementById('input').addEventListener('input', updateCharCount);
+
+// Init
+(function(){
+    try {
+        var savedTheme = localStorage.getItem('url-encoder-theme');
+        var savedLang = localStorage.getItem('url-encoder-lang');
+        if (savedTheme === 'dark') { theme = 'light'; toggleTheme(); }
+        if (savedLang === 'zh') { lang = 'en'; toggleLang(); }
+    } catch(e){}
+})();
+</script>
+
+</body>
+</html>
